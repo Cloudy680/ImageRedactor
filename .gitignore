@@ -1,3 +1,6 @@
+# Игнорировать сам .gitignore
+.gitignore
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -8,9 +11,9 @@ __pycache__/
 
 # Distribution / packaging
 .Python
-build/
+build/              # Временные файлы сборки - не нужны
 develop-eggs/
-dist/
+# dist/             # НЕ игнорируем - здесь лежит EXE для скачивания!
 downloads/
 eggs/
 .eggs/
@@ -28,7 +31,7 @@ MANIFEST
 
 # PyInstaller
 *.manifest
-*.spec
+# *.spec          # НЕ игнорируем - может пригодиться для пересборки
 
 # Virtual environments
 venv/

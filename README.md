@@ -1,4 +1,4 @@
-# ImageLab — Лабораторная работа №3 (Вариант 4)
+# ImageRedactor — Лабораторная работа №3 (Вариант 4)
 
 Desktop-приложение для обработки изображений с графическим интерфейсом на базе Python, OpenCV и Tkinter.
 
@@ -119,8 +119,14 @@ ImageLab — это комплексный инструмент для рабо�
 
 **Самый простой способ** — скачать готовое приложение без установки Python:
 
+**Способ A: Прямое скачивание из репозитория**
+1. Перейдите в папку `dist/` в репозитории
+2. Скачайте файл `ImageRedactor.exe`
+3. Запустите файл двойным кликом
+
+**Способ B: Через Releases (если доступен)**
 1. Перейдите на страницу [Releases](https://github.com/ваш-username/ваш-репозиторий/releases)
-2. Скачайте последнюю версию `ImageLab.exe` из раздела Assets
+2. Скачайте последнюю версию `ImageRedactor.exe` из раздела Assets
 3. Запустите файл двойным кликом
 
 > **Примечание**: При первом запуске Windows может показать предупреждение SmartScreen. Нажмите "Подробнее" → "Выполнить в любом случае".
@@ -239,7 +245,7 @@ pip install pyinstaller
 Самый простой способ создать EXE-файл:
 
 ```bash
-pyinstaller --onefile --windowed --name ImageLab app.py
+pyinstaller --onefile --windowed --name ImageRedactor app.py
 ```
 
 **Параметры:**
@@ -254,7 +260,7 @@ pyinstaller --onefile --windowed --name ImageLab app.py
 ```bash
 pyinstaller --onefile ^
             --windowed ^
-            --name ImageLab ^
+            --name ImageRedactor ^
             --icon=icon.ico ^
             --add-data "venv/Lib/site-packages/cv2;cv2" ^
             --hidden-import=PIL._tkinter_finder ^
@@ -271,7 +277,7 @@ pyinstaller --onefile ^
 Если нужна консоль для просмотра ошибок:
 
 ```bash
-pyinstaller --onefile --name ImageLab app.py
+pyinstaller --onefile --name ImageRedactor app.py
 ```
 
 Просто уберите флаг `--windowed`.
@@ -282,19 +288,21 @@ pyinstaller --onefile --name ImageLab app.py
 
 ```
 Лаб_раб_3/
-├── build/           # Временные файлы сборки (можно удалить)
-├── dist/            # 📦 Готовый EXE здесь!
-│   └── ImageLab.exe # ← Ваше приложение
-├── ImageLab.spec    # Файл конфигурации PyInstaller
+├── build/              # Временные файлы сборки (можно удалить)
+├── dist/               # 📦 Готовый EXE здесь!
+│   └── ImageRedactor.exe # ← Ваше приложение (доступен на GitHub)
+├── ImageRedactor.spec  # Файл конфигурации PyInstaller
 └── ...
 ```
 
-**Готовый файл:** `dist/ImageLab.exe` (~100-150 МБ)
+**Готовый файл:** `dist/ImageRedactor.exe` (~100-150 МБ)
+
+> **Важно**: Папка `dist/` с готовым EXE-файлом включена в репозиторий для удобства скачивания пользователями.
 
 ### Тестирование
 
 1. Перейдите в папку `dist/`
-2. Запустите `ImageLab.exe`
+2. Запустите `ImageRedactor.exe`
 3. Проверьте основные функции:
    - Загрузка изображения
    - Применение фильтров
@@ -302,21 +310,27 @@ pyinstaller --onefile --name ImageLab app.py
 
 ### Публикация на GitHub
 
-Чтобы пользователи могли скачать готовый EXE:
+После сборки EXE-файл автоматически попадет в репозиторий:
 
-1. **Создайте Release:**
-   - Перейдите в репозиторий на GitHub
-   - Нажмите "Releases" → "Create a new release"
-   - Укажите версию (например, `v1.0`)
+1. **Соберите EXE** (команда выше)
+2. **Закоммитьте изменения:**
+   ```bash
+   git add dist/ImageRedactor.exe ImageRedactor.spec
+   git commit -m "Add compiled executable"
+   git push
+   ```
 
-2. **Загрузите EXE:**
-   - В разделе "Attach binaries" перетащите `ImageLab.exe`
-   - Добавьте описание изменений
-   - Нажмите "Publish release"
+3. **Готово!** Пользователи могут скачать EXE прямо из папки `dist/` в репозитории
 
-3. **Поделитесь ссылкой:**
-   - Пользователи смогут скачать по ссылке:
-   - `https://github.com/username/repo/releases/latest`
+**Дополнительно: Создание Release (опционально)**
+
+Для более красивой презентации:
+
+1. Перейдите в репозиторий на GitHub
+2. Нажмите "Releases" → "Create a new release"
+3. Укажите версию (например, `v1.0`)
+4. В разделе "Attach binaries" перетащите `ImageRedactor.exe`
+5. Нажмите "Publish release"
 
 ### Устранение проблем
 
@@ -378,10 +392,14 @@ pyinstaller --onefile --name ImageLab app.py
 
 ```
 Лаб_раб_3/
-├── app.py              # Основной файл приложения
-├── requirements.txt    # Зависимости Python
-├── README.md          # Документация
-└── venv/              # Виртуальное окружение (не включается в Git)
+├── app.py                 # Основной файл приложения
+├── requirements.txt       # Зависимости Python
+├── README.md             # Документация
+├── dist/                 # Готовый EXE-файл для скачивания
+│   └── ImageRedactor.exe
+├── ImageRedactor.spec    # Конфигурация PyInstaller
+├── build/                # Временные файлы (игнорируются)
+└── venv/                 # Виртуальное окружение (игнорируется)
 ```
 
 ## 📄 Лицензия
@@ -392,13 +410,6 @@ pyinstaller --onefile --name ImageLab app.py
 - Pillow: PIL Software License
 - Matplotlib: PSF-based
 
-## 👤 Автор
-
-Лабораторная работа №3 по курсу "Прикладная компьютерная графика"
 
 ---
-
-**Версия**: 1.0  
-**Дата**: 2025  
-**Python**: 3.8+
 
